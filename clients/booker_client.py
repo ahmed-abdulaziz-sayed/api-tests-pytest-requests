@@ -23,6 +23,9 @@ class BookerClient:
             self.session.headers["Cookie"] = f"token={r.json()['token']}"
         return r
 
+    def ping(self) -> requests.Response:
+        return self.session.get(f"{self.base_url}/ping", timeout=self.timeout)
+
     def list_bookings(self, **filters: Any) -> requests.Response:
         return self.session.get(f"{self.base_url}/booking", params=filters, timeout=self.timeout)
 
@@ -40,6 +43,10 @@ class BookerClient:
 
     def delete_booking(self, booking_id: int) -> requests.Response:
         return self.session.delete(f"{self.base_url}/booking/{booking_id}", timeout=self.timeout)
+
+    def raw_get(self, path: str) -> requests.Response:
+        """GET an arbitrary path, for health and unknown-route checks."""
+        return self.session.get(f"{self.base_url}{path}", timeout=self.timeout)
 
     def anonymous(self) -> requests.Session:
         """A session with no auth token, for negative tests."""
