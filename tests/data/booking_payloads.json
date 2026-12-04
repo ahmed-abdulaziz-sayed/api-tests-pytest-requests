@@ -1,0 +1,34 @@
+[
+  {
+    "id": "minimum-fields",
+    "payload": {
+      "firstname": "Sample",
+      "lastname": "Minimum",
+      "totalprice": 0,
+      "depositpaid": false,
+      "bookingdates": {"checkin": "2027-03-01", "checkout": "2027-03-02"}
+    }
+  },
+  {
+    "id": "with-additional-needs",
+    "payload": {
+      "firstname": "Sample",
+      "lastname": "Needs",
+      "totalprice": 250,
+      "depositpaid": true,
+      "bookingdates": {"checkin": "2027-04-10", "checkout": "2027-04-20"},
+      "additionalneeds": "Late checkout"
+    }
+  },
+  {
+    "id": "accented-names",
+    "payload": {
+      "firstname": "Chloé",
+      "lastname": "Núñez",
+      "totalprice": 99,
+      "depositpaid": true,
+      "bookingdates": {"checkin": "2027-05-01", "checkout": "2027-05-03"},
+      "additionalneeds": "Breakfast"
+    }
+  }
+]
