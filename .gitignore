@@ -1,4 +1,6 @@
 __pycache__/
 .pytest_cache/
 .venv/
-report.html
+.env
+reports/
+.ruff_cache/
