@@ -1,17 +1,35 @@
 name: api-tests
 on: [push, pull_request]
 jobs:
-  test:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    env:
+      BOOKER_URL: https://restful-booker.herokuapp.com
+      POSTS_URL: https://jsonplaceholder.typicode.com
+      BOOKER_USER: admin
+      BOOKER_PASSWORD: password123  # public demo credential documented by restful-booker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
       - run: pip install -r requirements.txt
       - run: pytest
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: report
-          path: report.html
+          path: reports/
