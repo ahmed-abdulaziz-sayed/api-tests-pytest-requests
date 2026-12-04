@@ -1,0 +1,5 @@
+[
+  {"id": "missing-firstname", "remove": "firstname"},
+  {"id": "missing-lastname", "remove": "lastname"},
+  {"id": "missing-dates", "remove": "bookingdates"}
+]
