@@ -4,12 +4,14 @@
 
 API tests with typed client classes, JSON-schema contract checks, positive and negative cases, fixtures that clean up after themselves, environment-based configuration, an HTML report with the HTTP exchange of every failed test, and CI with a lint gate.
 
-## What it covers (31 tests)
+## What it covers (62 tests)
 | Area | Cases |
 |---|---|
 | Booking CRUD (restful-booker) | create, read back with schema check, full update, patch of three different fields, appears in list, delete then 404 |
+| Booking extended | health check (`/ping`), auth returns a token, data-driven creation from `tests/data/booking_payloads.json` (three payloads, each read back field by field), creation without optional fields, filter by first name, filter with no matches, partial PUT rejected (400), patch of `additionalneeds`, second delete rejected (405), unknown route (404), JSON content type, response-time sanity |
 | Booking negative | unknown id (404), incomplete payloads (data from `tests/data/invalid_bookings.json`), write and delete without token (403), three bad-credential logins |
-| Posts contract (JSONPlaceholder) | schema checks for post, comment, user; list size; filter by user (three users); create, update, delete; missing ids (404); response-time sanity check |
+| Posts contract (JSONPlaceholder) | schema checks for post, comment, user; list size; filter by user (three users); create, update, delete; missing ids (404); response-time sanity |
+| Other resources | comment schema, comments of a post, album and photo schemas, photos of an album, todo schema, todos of a user, user with nested address and company, ten users, albums of a user, two filters combined, missing user and album (404), JSON content type on every resource, 404 body is an empty object |
 
 Markers: `smoke`, `positive`, `negative`.
 
